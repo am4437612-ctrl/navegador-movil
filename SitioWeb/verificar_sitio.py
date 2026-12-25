@@ -27,7 +27,8 @@ CONFIG_PC = REPO / "NavegadorMovil" / "browser" / "config.py"
 SEGURIDAD_PC = REPO / "NavegadorMovil" / "browser" / "security.py"
 INFO_IPHONE = REPO / "NavegadoriPhone" / "NavegadorMovil" / "Info.plist"
 DATOS_JS = RAIZ / "js" / "datos.js"
-ENLACE_PC = "https://gofile.io/d/WUGTJNlX"
+ENLACE_PC = "https://github.com/am4437612-ctrl/navegador-movil/releases/download/v1.2.0/NavegadorMovil-PC-1.2.0.zip"
+GITHUB_REPO = "https://github.com/am4437612-ctrl/navegador-movil"
 HASH_PC = "4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e"
 
 
@@ -206,8 +207,9 @@ def main() -> int:
     c.check(str(app_ld.get("softwareVersion")) == version_pc and app_ld.get("operatingSystem", "").startswith("Windows")
             and app_ld.get("applicationCategory") == "BrowserApplication"
             and app_ld.get("offers", {}).get("price") == "0"
-            and app_ld.get("downloadUrl") == ENLACE_PC,
-            "SoftwareApplication refleja versión, sistemas, licencia gratuita y descarga de PC")
+            and app_ld.get("downloadUrl") == ENLACE_PC
+            and app_ld.get("codeRepository") == GITHUB_REPO,
+            "SoftwareApplication refleja versión, sistemas, licencia gratuita, descarga de PC y código en GitHub")
     c.check(len(nodos.get("FAQPage", {}).get("mainEntity", [])) >= 4
             and all("acceptedAnswer" in q for q in nodos.get("FAQPage", {}).get("mainEntity", [])),
             "FAQPage con respuestas para las preguntas visibles")
@@ -238,7 +240,7 @@ def main() -> int:
     c.check(not enlaces_roto, "Enlaces y recursos locales existen" + (f" ({enlaces_roto[:4]})" if enlaces_roto else ""))
     c.check(ENLACE_PC in index and 'target="_blank"' in index
             and "Descargar para Windows" in index,
-            "Botón de descarga de PC apunta al paquete público de Gofile")
+            "Botón de descarga de PC apunta al paquete público de GitHub Releases")
     c.check(f'href="descargas/NavegadorMovil-iPhone-{version_ios}-fuente.zip"' in index, "Botón de descarga de iPhone apunta al ZIP actual")
     c.check(f'id="version-pc">{version_pc}<' in index and f'id="version-iphone">{version_ios}<' in index,
             "Versiones visibles en las tarjetas de descarga coinciden")
@@ -292,7 +294,8 @@ def main() -> int:
             valido = False
     c.check(valido and ruta.exists() and ruta.stat().st_size > 100_000,
             f"{ruta.name}: ZIP íntegro y con project.pbxproj")
-    c.check(ENLACE_PC.startswith("https://gofile.io/d/"), "El paquete de PC tiene enlace público externo (Gofile)")
+    c.check(ENLACE_PC.startswith("https://github.com/") and "/releases/download/" in ENLACE_PC,
+            "El paquete de PC tiene enlace público en GitHub Releases")
     sumas = (descargas / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
     esperadas = {linea.split("  ", 1)[1]: linea.split("  ", 1)[0] for linea in sumas if "  " in linea}
     ok_ios = (ios_zip.exists() and esperadas.get(ios_zip.name) == sha256(ios_zip))

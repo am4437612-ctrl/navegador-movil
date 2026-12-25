@@ -23,7 +23,7 @@ No es una maqueta: todo lo siguiente funciona en el navegador del visitante.
 - **Diseño adaptable** a móvil, tableta y escritorio, con navegación accesible, foco visible, `prefers-reduced-motion` y enlace para saltar al contenido.
 - **PWA instalable**: manifiesto, iconos, service worker con caché de los archivos estáticos y funcionamiento sin conexión una vez cargada. Las descargas grandes nunca se guardan en la caché del service worker.
 - **Descargas reales**:
-  - `NavegadorMovil-PC-1.2.0.zip` — 158.081.311 bytes · SHA-256 `4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e`. Incluye el panel Comentarios y sugerencias (recompilado el 25/12/2026). Se descarga desde Gofile: <https://gofile.io/d/WUGTJNlX> (la copia original está en `../NavegadorMovil/dist/`).
+  - `NavegadorMovil-PC-1.2.0.zip` — 158.081.311 bytes · SHA-256 `4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e`. Incluye el panel Comentarios y sugerencias (recompilado el 25/12/2026). Se descarga desde GitHub Releases: <https://github.com/am4437612-ctrl/navegador-movil/releases/download/v1.2.0/NavegadorMovil-PC-1.2.0.zip> (código en <https://github.com/am4437612-ctrl/navegador-movil>; la copia original está en `../NavegadorMovil/dist/`).
   - `descargas/NavegadorMovil-iPhone-1.2.0-fuente.zip` — 239.636 bytes · SHA-256 `4afd8c97849d9b409b6500616aa4d4f9f09ef43eb87b78c57e77b674f65a63fc`. Incluye el proyecto Xcode 1.2.0 con el apartado Comentarios y sugerencias (14 archivos Swift, sin compilar en Xcode desde Windows).
   - `descargas/SHA256SUMS.txt` con ambas sumas.
 - Página de **Privacidad** (`privacidad.html`) y **404** propia (`404.html`).
@@ -48,7 +48,8 @@ No abras `index.html` con doble clic (`file://`) si quieres probar el service wo
 
 - **URL pública:** <https://navegador-movil.beacon.host>
 - **Alojamiento del sitio:** [Beacon.host](https://beacon.host). El sitio ya está **reclamado** (`ownerId` presente y `expiresAt: null`), así que la URL no caduca. El token de gestión sigue guardado en `.beacon/publish.json`, un directorio oculto que no se publica y que permite actualizar el mismo enlace con `publish.py`.
-- **Paquete de PC:** alojado en Gofile, <https://gofile.io/d/WUGTJNlX> (158.081.311 bytes; SHA-256 `4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e`; incluye el panel Comentarios y sugerencias). El enlace anterior (`gJCPklnV`) queda obsoleto. Los metadatos y el token de invitado de Gofile están en `.beacon/gofile-pc.json` (tampoco se publican). La copia original está en `../NavegadorMovil/dist/NavegadorMovil-PC-1.2.0.zip`. Gofile conserva los archivos gratuitos mientras tienen actividad (unos 10 días de inactividad), así que para una web permanente conviene mover este ZIP a un alojamiento propio, a una release de GitHub o a un plan de pago.
+- **Paquete de PC:** alojado en **GitHub Releases** (enlace permanente): <https://github.com/am4437612-ctrl/navegador-movil/releases/download/v1.2.0/NavegadorMovil-PC-1.2.0.zip> (158.081.311 bytes; SHA-256 `4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e`; incluye el panel Comentarios y sugerencias). Los enlaces anteriores de Gofile (`gJCPklnV`, `WUGTJNlX`) quedan obsoletos; sus metadatos siguen en `.beacon/gofile-pc.json` (no se publica). La copia original está en `../NavegadorMovil/dist/NavegadorMovil-PC-1.2.0.zip`.
+- **Repositorio en GitHub:** <https://github.com/am4437612-ctrl/navegador-movil>. Incluye el código de PC, iPhone, web y promoción, la Release v1.2.0 con los dos ZIP y CI (verificación estática, pruebas de PC y compilación del proyecto de iPhone con `xcodebuild` en macOS).
 - **Resto del sitio** (HTML, CSS, JS, iconos, páginas y ZIP de iPhone): servido por Beacon.host en la URL pública.
 
 ### Indexación en Google
@@ -88,7 +89,7 @@ Solo se suben los archivos que cambian y la URL se mantiene. Si ejecutas el scri
 3. Conecta tu dominio en el panel del hosting. El correo de contacto privado ya está puesto en la web (FAQ, pie de página y Política de privacidad): `am4437612@gmail.com` (también en `browser/config.py` de la app de PC); si cambias de correo, actualízalo en esos tres sitios (`index.html`, `privacidad.html` y `NavegadorMovil/browser/config.py`). Cuando tengas dominio, cambia `og:image` por la URL absoluta de `assets/og.png` para que las redes sociales muestren la vista previa.
 4. Comprueba que `https://tu-dominio/` carga con HTTPS para que el service worker y la instalación como PWA funcionen.
 
-> En este entorno no había tokens de GitHub, Netlify, Cloudflare ni Vercel, así que la publicación se hizo con Beacon.host y Gofile. Para usar un dominio propio, conecta el dominio en el hosting que elijas o en Beacon Plus.
+> La web se publicó con Beacon.host; el código y las descargas están en GitHub (<https://github.com/am4437612-ctrl/navegador-movil>). Para usar un dominio propio, conecta el dominio en el hosting que elijas o en Beacon Plus.
 
 ## Estructura
 
@@ -105,7 +106,7 @@ SitioWeb/
 ├── js/datos.js                 Generado: 37 apps, 6 buscadores, 44 rastreadores
 ├── js/app.js                   Buscador, apps, comprobador, tema y PWA
 ├── assets/                     Logo SVG, iconos PNG y og.png
-├── descargas/                  ZIP fuente de iPhone y SHA256SUMS.txt (el ZIP de PC está en Gofile)
+├── descargas/                  ZIP fuente de iPhone y SHA256SUMS.txt (el ZIP de PC está en GitHub Releases)
 ├── docs/                       Capturas para esta documentación
 ├── herramientas/
 │   ├── generar_datos.py        Regenera js/datos.js desde la app de PC

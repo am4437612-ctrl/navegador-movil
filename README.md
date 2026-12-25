@@ -1,8 +1,14 @@
 # Navegador Móvil
 
+[![Verificación estática y pruebas](https://github.com/am4437612-ctrl/navegador-movil/actions/workflows/verificar.yml/badge.svg)](https://github.com/am4437612-ctrl/navegador-movil/actions/workflows/verificar.yml)
+[![Compilar iPhone (Xcode)](https://github.com/am4437612-ctrl/navegador-movil/actions/workflows/ios-build.yml/badge.svg)](https://github.com/am4437612-ctrl/navegador-movil/actions/workflows/ios-build.yml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+
 **Un navegador gratuito con mentalidad móvil para PC e iPhone: simple, privado y en español.**
 
 - 🌐 **Web oficial:** <https://navegador-movil.beacon.host>
+- 🐙 **Repositorio:** <https://github.com/am4437612-ctrl/navegador-movil>
+- ⬇️ **Descargas (Release v1.2.0):** <https://github.com/am4437612-ctrl/navegador-movil/releases/tag/v1.2.0>
 - ▶️ **YouTube:** <https://www.youtube.com/@NavegadorMovil>
 - ✉️ **Contacto privado:** am4437612@gmail.com
 - 💬 **Comentarios y sugerencias:** dentro de la app (PC e iPhone), en el menú ⋮ o en la portada.
@@ -32,8 +38,8 @@ Navegador Móvil es un navegador real, no una maqueta: carga páginas con Chromi
 ## Descargas
 
 - **Web oficial y descargas:** <https://navegador-movil.beacon.host>
-- **Paquete de PC 1.2.0 (Windows 10/11, 64 bits):** enlace de descarga publicado en la web (incluye instalador sin administrador, versión portable y `LEEME.txt`). También está disponible en las *Releases* de este repositorio.
-- **Proyecto de iPhone 1.2.0:** ZIP de código fuente en [`SitioWeb/descargas/`](SitioWeb/descargas/) y en la web oficial. No incluye `.ipa` firmado: se compila y firma en Xcode con tu cuenta de Apple.
+- **Paquete de PC 1.2.0 (Windows 10/11, 64 bits):** [NavegadorMovil-PC-1.2.0.zip](https://github.com/am4437612-ctrl/navegador-movil/releases/download/v1.2.0/NavegadorMovil-PC-1.2.0.zip) — 158.081.311 bytes, SHA-256 `4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e`. Incluye instalador sin administrador, versión portable y `LEEME.txt`, además del panel Comentarios y sugerencias.
+- **Proyecto de iPhone 1.2.0:** [NavegadorMovil-iPhone-1.2.0-fuente.zip](https://github.com/am4437612-ctrl/navegador-movil/releases/download/v1.2.0/NavegadorMovil-iPhone-1.2.0-fuente.zip) (239.636 bytes, SHA-256 `4afd8c97849d9b409b6500616aa4d4f9f09ef43eb87b78c57e77b674f65a63fc`) y en [`SitioWeb/descargas/`](SitioWeb/descargas/). No incluye `.ipa` firmado: se compila y firma en Xcode con tu cuenta de Apple.
 
 ## Probar la app de PC desde el código
 
