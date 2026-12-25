@@ -143,7 +143,7 @@ cd NavegadorMovil
 
 ### Sitio web público
 
-La carpeta hermana `../SitioWeb/` contiene la web real del proyecto, publicada en **<https://navegador-movil.beacon.host>**: buscador con 6 motores, lanzador de las 37 apps, comprobador de los 44 dominios de rastreo, descargas de PC e iPhone, FAQ, privacidad y PWA sin conexión. El sitio está alojado en Beacon.host (reclamado y sin caducidad) y el paquete de PC se descarga desde GitHub Releases (<https://github.com/am4437612-ctrl/navegador-movil>); el detalle y las instrucciones para actualizarla están en `../SitioWeb/README.md`. En local se prueba con `python -m http.server 8080 -d ..\SitioWeb`.
+La carpeta hermana `../SitioWeb/` contiene la web real del proyecto, publicada en **<https://navegador-movil.beacon.host>**: buscador con 6 motores, lanzador de las 37 apps, comprobador de los 44 dominios de rastreo, descargas de PC e iPhone, contador de descargas de GitHub, notificador de nuevas versiones, lista de versiones, FAQ, privacidad y PWA sin conexión. El sitio está alojado en Beacon.host (reclamado y sin caducidad) y el paquete de PC se descarga desde GitHub Releases (<https://github.com/am4437612-ctrl/navegador-movil>); el detalle y las instrucciones para actualizarla están en `../SitioWeb/README.md`. En local se prueba con `python -m http.server 8080 -d ..\SitioWeb`.
 
 ## Uso diario
 

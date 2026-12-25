@@ -1691,6 +1691,290 @@ h2 {
   text-align: center;
 }
 
+/* ============================ AVISO DE VERSIÓN ============================ */
+
+.aviso-version {
+  background: var(--degradado-marca);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.aviso-version-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.aviso-version-inner > .icono {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+
+.aviso-version p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.aviso-version a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aviso-version .icono-btn {
+  flex: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.aviso-version .icono-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ========================= CONTADOR DE DESCARGAS ========================= */
+
+.contador-descargas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 26px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-suave);
+}
+
+.contador-principal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contador-icono {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--degradado-marca);
+  color: #fff;
+}
+
+.contador-icono .icono {
+  width: 24px;
+  height: 24px;
+}
+
+.contador-linea {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.contador-numero {
+  color: var(--texto);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador-unidad {
+  color: var(--texto-2);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.contador-texto {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.contador-desglose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+
+.contador-desglose div {
+  min-width: 94px;
+  padding: 9px 13px;
+  border: 1px solid var(--borde);
+  border-radius: 15px;
+  background: var(--superficie-2);
+}
+
+.contador-desglose dt {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.contador-desglose dd {
+  margin: 2px 0 0;
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ====================== LISTA DE VERSIONES Y NOTIFICADOR ====================== */
+
+.novedades-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 28px);
+}
+
+.novedades-lista {
+  display: grid;
+  gap: 14px;
+}
+
+.version-item {
+  padding: 20px 22px;
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-suave);
+}
+
+.version-item.version-actual {
+  border-color: var(--acento);
+}
+
+.version-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.version-cabecera h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.version-fecha {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.version-etiqueta {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.version-item ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--texto-2);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.version-item li::marker {
+  color: var(--acento);
+}
+
+.version-item a,
+.novedades-mas a,
+.descargas-nota a {
+  color: var(--acento);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.novedades-mas {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.notificador {
+  display: grid;
+  gap: 11px;
+  padding: 22px;
+  border: 1px solid var(--borde);
+  border-radius: 26px;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.notificador h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+}
+
+.notificador > p {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.notificador .notificador-estado {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.notificador .notificador-estado[data-estado="nueva"] {
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+
+.notificador .notificador-estado[data-estado="error"] {
+  background: var(--ambar-suave);
+  color: var(--ambar);
+}
+
+.notificador-acciones {
+  display: grid;
+  gap: 8px;
+}
+
+.notificador-acciones .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+.notificador .notificador-nota {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
 /* =================================== AYUDA =================================== */
 
 .ayuda-grid {
@@ -2012,6 +2296,10 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .novedades-grid {
+    grid-template-columns: 1fr;
+  }
+
   .pie-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2144,6 +2432,23 @@ h2 {
   }
 
   .descarga-cabecera .version {
+    margin-left: 0;
+  }
+
+  .contador-descargas {
+    padding: 16px;
+  }
+
+  .contador-desglose {
+    width: 100%;
+  }
+
+  .contador-desglose div {
+    flex: 1;
+    min-width: 86px;
+  }
+
+  .version-etiqueta {
     margin-left: 0;
   }
 

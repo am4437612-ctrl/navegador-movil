@@ -643,6 +643,379 @@
 
   pintarBloqueos();
 
+  /* ==================== Contador de descargas y notificador ==================== */
+
+  var REPO_GH = 'am4437612-ctrl/navegador-movil';
+  var API_RELEASES = 'https://api.github.com/repos/' + REPO_GH + '/releases?per_page=100';
+  var CLAVE_DESCARGAS = 'nm-descargas';
+  var CLAVE_AVISOS = 'nm-avisos';
+  var CLAVE_AVISO_VISTO = 'nm-aviso-version';
+  var MINUTOS_CACHE_DESCARGAS = 10;
+
+  var elTotal = document.getElementById('descargas-total');
+  var elPc = document.getElementById('descargas-pc');
+  var elIphone = document.getElementById('descargas-iphone');
+  var elUltima = document.getElementById('version-ultima');
+  var elResumen = document.getElementById('descargas-resumen');
+  var avisoVersion = document.getElementById('aviso-version');
+  var avisoTexto = document.getElementById('aviso-version-texto');
+  var avisoEnlace = document.getElementById('aviso-version-enlace');
+  var cerrarAviso = document.getElementById('cerrar-aviso-version');
+  var notiEstado = document.getElementById('notificador-estado');
+  var botonAvisos = document.getElementById('boton-avisos');
+  var botonComprobar = document.getElementById('boton-comprobar');
+  var notiNota = document.getElementById('notificador-nota');
+  var ultimaVersion = null;
+  var cargandoDescargas = false;
+
+  function numero(valor) {
+    try {
+      return Number(valor).toLocaleString('es-ES');
+    } catch (e) {
+      return String(valor);
+    }
+  }
+
+  function limpiarVersion(tag) {
+    return String(tag || '').replace(/^v/i, '').trim();
+  }
+
+  function compararVersiones(a, b) {
+    var pa = limpiarVersion(a).split(/[.+-]/);
+    var pb = limpiarVersion(b).split(/[.+-]/);
+    var n = Math.max(pa.length, pb.length);
+    for (var i = 0; i < n; i++) {
+      var na = parseInt(pa[i], 10) || 0;
+      var nb = parseInt(pb[i], 10) || 0;
+      if (na !== nb) {
+        return na > nb ? 1 : -1;
+      }
+    }
+    return 0;
+  }
+
+  function esVersionNueva(tag) {
+    return compararVersiones(tag, D.versionPc) > 0;
+  }
+
+  function reducirReleases(releases) {
+    return (releases || []).map(function (r) {
+      return {
+        tag_name: r.tag_name,
+        html_url: r.html_url,
+        draft: !!r.draft,
+        prerelease: !!r.prerelease,
+        published_at: r.published_at || '',
+        assets: (r.assets || []).map(function (a) {
+          return { name: a.name, download_count: Number(a.download_count) || 0 };
+        })
+      };
+    });
+  }
+
+  function leerCacheDescargas() {
+    try {
+      var datos = JSON.parse(leer(CLAVE_DESCARGAS, 'null'));
+      if (datos && Array.isArray(datos.releases) && datos.ts) {
+        return datos;
+      }
+    } catch (e) {
+      /* caché corrupta: se ignora */
+    }
+    return null;
+  }
+
+  function resumirReleases(releases) {
+    var publicadas = (releases || []).filter(function (r) { return r && !r.draft; });
+    publicadas.sort(function (a, b) { return compararVersiones(b.tag_name, a.tag_name); });
+    var ultima = publicadas[0] || null;
+    var pc = 0;
+    var iphone = 0;
+    publicadas.forEach(function (r) {
+      (r.assets || []).forEach(function (asset) {
+        var nombre = String(asset.name || '');
+        var descargas = Number(asset.download_count) || 0;
+        if (/^NavegadorMovil-PC-/i.test(nombre)) {
+          pc += descargas;
+        } else if (/^NavegadorMovil-iPhone-/i.test(nombre)) {
+          iphone += descargas;
+        }
+      });
+    });
+    return { total: pc + iphone, pc: pc, iphone: iphone, ultima: ultima };
+  }
+
+  function horaActual() {
+    try {
+      return new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return 'ahora';
+    }
+  }
+
+  function pintarContador(resumen) {
+    if (!resumen) {
+      return;
+    }
+    if (elTotal) {
+      elTotal.textContent = numero(resumen.total);
+    }
+    if (elPc) {
+      elPc.textContent = numero(resumen.pc);
+    }
+    if (elIphone) {
+      elIphone.textContent = numero(resumen.iphone);
+    }
+    if (resumen.ultima) {
+      if (elUltima) {
+        elUltima.textContent = limpiarVersion(resumen.ultima.tag_name);
+      }
+      if (elResumen) {
+        elResumen.textContent = 'Descargas de GitHub Releases (PC + iPhone), actualizado ' + horaActual() + '.';
+      }
+    }
+  }
+
+  function pintarEstadoNotificador(resumen, esError) {
+    if (!notiEstado) {
+      return;
+    }
+    if (esError) {
+      notiEstado.dataset.estado = 'error';
+      notiEstado.textContent = resumen && resumen.ultima
+        ? 'No se pudo consultar GitHub ahora. Último dato: versión ' + limpiarVersion(resumen.ultima.tag_name) + '.'
+        : 'No se pudo consultar GitHub. Se reintentará al recargar la página.';
+      return;
+    }
+    if (!resumen || !resumen.ultima) {
+      notiEstado.dataset.estado = '';
+      notiEstado.textContent = 'Aún no hay versiones publicadas en GitHub.';
+      return;
+    }
+    var version = limpiarVersion(resumen.ultima.tag_name);
+    if (esVersionNueva(resumen.ultima.tag_name)) {
+      notiEstado.dataset.estado = 'nueva';
+      notiEstado.textContent = 'Nueva versión disponible: ' + version + ' (tienes la ' + D.versionPc + ').';
+    } else {
+      notiEstado.dataset.estado = 'ok';
+      notiEstado.textContent = 'Estás al día: última versión ' + version + '.';
+    }
+  }
+
+  function avisosActivados() {
+    return leer(CLAVE_AVISOS, '0') === '1';
+  }
+
+  function pintarBotonAvisos() {
+    if (!botonAvisos) {
+      return;
+    }
+    if (!('Notification' in window)) {
+      botonAvisos.disabled = true;
+      botonAvisos.textContent = 'Notificaciones no disponibles';
+      botonAvisos.setAttribute('aria-pressed', 'false');
+      if (notiNota) {
+        notiNota.textContent = 'Tu navegador no admite notificaciones; el aviso de nueva versión seguirá apareciendo arriba en esta web.';
+      }
+      return;
+    }
+    var activo = avisosActivados() && Notification.permission === 'granted';
+    botonAvisos.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    botonAvisos.textContent = activo ? 'Avisos activados ✓ (pulsa para desactivar)' : 'Activar avisos del navegador';
+  }
+
+  function mostrarAvisoVersion(ultima) {
+    if (!avisoVersion || !ultima) {
+      return;
+    }
+    var version = limpiarVersion(ultima.tag_name);
+    if (!esVersionNueva(ultima.tag_name)) {
+      avisoVersion.hidden = true;
+      return;
+    }
+    if (leer(CLAVE_AVISO_VISTO, '') === String(ultima.tag_name)) {
+      avisoVersion.hidden = true;
+      return;
+    }
+    if (avisoTexto) {
+      avisoTexto.textContent = 'Navegador Móvil ' + version + ' ya está disponible (tienes la ' + D.versionPc + ').';
+    }
+    if (avisoEnlace) {
+      avisoEnlace.href = ultima.html_url || ('https://github.com/' + REPO_GH + '/releases');
+    }
+    avisoVersion.hidden = false;
+    if ('Notification' in window && Notification.permission === 'granted' && avisosActivados()) {
+      var claveNoti = 'nm-aviso-notificado-' + String(ultima.tag_name);
+      if (leer(claveNoti, '0') !== '1') {
+        try {
+          var n = new Notification('Nueva versión de Navegador Móvil', {
+            body: 'Ya está disponible la versión ' + version + '. Pulsa para ver las novedades.',
+            icon: 'assets/icono-192.png',
+            tag: 'nm-version-' + version
+          });
+          n.onclick = function () {
+            window.focus();
+            window.open(ultima.html_url || ('https://github.com/' + REPO_GH + '/releases'), '_blank', 'noopener');
+            n.close();
+          };
+          guardar(claveNoti, '1');
+        } catch (e) {
+          /* El navegador no permite mostrar la notificación aunque el permiso figure como concedido. */
+        }
+      }
+    }
+  }
+
+  function procesarDescargas(releases, esError) {
+    var resumen = null;
+    if (!esError && Array.isArray(releases)) {
+      resumen = resumirReleases(releases);
+      pintarContador(resumen);
+      pintarEstadoNotificador(resumen, false);
+      if (resumen.ultima) {
+        ultimaVersion = String(resumen.ultima.tag_name);
+        mostrarAvisoVersion(resumen.ultima);
+      }
+    } else {
+      var cache = leerCacheDescargas();
+      resumen = cache ? resumirReleases(cache.releases) : null;
+      if (resumen && resumen.ultima) {
+        ultimaVersion = String(resumen.ultima.tag_name);
+        pintarContador(resumen);
+        pintarEstadoNotificador(resumen, true);
+      } else {
+        pintarEstadoNotificador(null, true);
+      }
+    }
+    return resumen;
+  }
+
+  function cargarDescargas(forzar) {
+    if (cargandoDescargas) {
+      return;
+    }
+    var cache = leerCacheDescargas();
+    var ahora = Date.now();
+    if (!forzar && cache && (ahora - Number(cache.ts)) < MINUTOS_CACHE_DESCARGAS * 60000) {
+      procesarDescargas(cache.releases, false);
+      return;
+    }
+    if (cache) {
+      procesarDescargas(cache.releases, false);
+    }
+    if (typeof window.fetch !== 'function') {
+      procesarDescargas(null, true);
+      return;
+    }
+    cargandoDescargas = true;
+    if (botonComprobar) {
+      botonComprobar.disabled = true;
+    }
+    window.fetch(API_RELEASES, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+      .then(function (respuesta) {
+        if (!respuesta.ok) {
+          throw new Error('HTTP ' + respuesta.status);
+        }
+        return respuesta.json();
+      })
+      .then(function (releases) {
+        if (!Array.isArray(releases)) {
+          throw new Error('Respuesta inesperada');
+        }
+        var reducidas = reducirReleases(releases);
+        guardar(CLAVE_DESCARGAS, JSON.stringify({ ts: Date.now(), releases: reducidas }));
+        procesarDescargas(reducidas, false);
+      })
+      .catch(function () {
+        procesarDescargas(null, true);
+      })
+      .then(function () {
+        cargandoDescargas = false;
+        if (botonComprobar) {
+          botonComprobar.disabled = false;
+          botonComprobar.textContent = 'Comprobar ahora';
+        }
+      });
+  }
+
+  if (avisoVersion) {
+    avisoVersion.hidden = true;
+  }
+  if (cerrarAviso) {
+    cerrarAviso.addEventListener('click', function () {
+      if (avisoVersion) {
+        avisoVersion.hidden = true;
+      }
+      if (ultimaVersion) {
+        guardar(CLAVE_AVISO_VISTO, String(ultimaVersion));
+      }
+    });
+  }
+  if (botonAvisos) {
+    pintarBotonAvisos();
+    botonAvisos.addEventListener('click', function () {
+      if (!('Notification' in window)) {
+        return;
+      }
+      if (avisosActivados() && Notification.permission === 'granted') {
+        guardar(CLAVE_AVISOS, '0');
+        pintarBotonAvisos();
+        if (notiNota) {
+          notiNota.textContent = 'Avisos del navegador desactivados. El aviso de nueva versión seguirá apareciendo arriba en esta web.';
+        }
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        if (notiNota) {
+          notiNota.textContent = 'Has bloqueado las notificaciones en este navegador. Puedes volver a permitirlas en los ajustes del sitio; mientras tanto, el aviso seguirá apareciendo arriba en esta web.';
+        }
+        pintarBotonAvisos();
+        return;
+      }
+      var pedir = Notification.permission === 'granted'
+        ? Promise.resolve('granted')
+        : Notification.requestPermission();
+      Promise.resolve(pedir).then(function (permiso) {
+        if (permiso === 'granted') {
+          guardar(CLAVE_AVISOS, '1');
+          if (notiNota) {
+            notiNota.textContent = 'Avisos activados: te avisaremos aquí y con una notificación del navegador cuando haya una versión nueva.';
+          }
+          pintarBotonAvisos();
+          if (ultimaVersion) {
+            mostrarAvisoVersion({ tag_name: ultimaVersion, html_url: (avisoEnlace && avisoEnlace.href) || '' });
+          }
+        } else {
+          guardar(CLAVE_AVISOS, '0');
+          pintarBotonAvisos();
+          if (notiNota) {
+            notiNota.textContent = 'No se concedió permiso para notificaciones. El aviso de nueva versión seguirá apareciendo arriba en esta web.';
+          }
+        }
+      });
+    });
+  }
+  if (botonComprobar) {
+    botonComprobar.addEventListener('click', function () {
+      if (botonComprobar.disabled) {
+        return;
+      }
+      botonComprobar.disabled = true;
+      botonComprobar.textContent = 'Comprobando…';
+      cargarDescargas(true);
+    });
+  }
+
+  window.NavegadorNovedades = {
+    compararVersiones: compararVersiones,
+    resumirReleases: resumirReleases,
+    procesarDescargas: procesarDescargas,
+    cargarDescargas: cargarDescargas,
+    api: API_RELEASES
+  };
+
+  cargarDescargas(false);
+
   /* ============================== Service worker ============================== */
 
   if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {

@@ -2,7 +2,7 @@
 
 ## Estado de publicación
 
-Canal: **Navegador Móvil** · <https://www.youtube.com/@NavegadorMovil> (ID `UCJkS4CNCzeVdgm8NcgDrHfA`).
+Canal: **Navegador Móvil** · <https://www.youtube.com/@NavegadorMovil> (ID `UCJkS4CNCzeVdgm8NcgDrHfA`). Lista de reproducción **«Guías y novedades de Navegador Móvil»**: <https://www.youtube.com/playlist?list=PLayUK0hueDnk> (4 vídeos públicos: anuncio, tutorial, recorrido web y novedades 1.2.0; se añadirá el vídeo explicativo al subirlo).
 
 Perfil actualizado: nombre «Navegador Móvil», handle `@NavegadorMovil`, avatar, banner 2560×1440, marca de agua 150×150, descripción profesional (con la versión iPhone 1.2.0 y el correo privado) y enlace `navegador-movil.beacon.host`. **Los 10 vídeos subidos están en Público** (4 horizontales y 6 Shorts), verificados en `@NavegadorMovil/videos`, `@NavegadorMovil/shorts` y `@NavegadorMovil/about` el 25/12/2026. El Short 7 («3 razones para usar Navegador Móvil») está generado en `shorts/short-7-3-razones.mp4` y listo para subir; no se pudo subir porque el canal alcanzó el **límite diario de subidas** de YouTube («Daily upload limit reached… wait 24 hours» o verificar el canal con un teléfono).
 

@@ -6,7 +6,8 @@
 
 **Un navegador gratuito con mentalidad móvil para PC e iPhone: simple, privado y en español.**
 
-- 🌐 **Web oficial:** <https://navegador-movil.beacon.host>
+- 🌐 **Web oficial:** <https://navegador-movil.beacon.host> (incluye contador de descargas, notificador de nuevas versiones y lista de versiones)
+- 🎬 **Lista de reproducción «Guías y novedades»:** <https://www.youtube.com/playlist?list=PLayUK0hueDnk>
 - 🐙 **Repositorio:** <https://github.com/am4437612-ctrl/navegador-movil>
 - ⬇️ **Descargas (Release v1.2.0):** <https://github.com/am4437612-ctrl/navegador-movil/releases/tag/v1.2.0>
 - ▶️ **YouTube:** <https://www.youtube.com/@NavegadorMovil>
@@ -31,7 +32,7 @@ Navegador Móvil es un navegador real, no una maqueta: carga páginas con Chromi
 | --- | --- |
 | [`NavegadorMovil/`](NavegadorMovil/) | App de PC (Python + PySide6/Qt WebEngine), código fuente, iconos, instalador, pruebas y capturas. |
 | [`NavegadoriPhone/`](NavegadoriPhone/) | Proyecto Xcode 1.2.0 en Swift/UIKit/WKWebView, assets y verificador estático. |
-| [`SitioWeb/`](SitioWeb/) | Web oficial estática (HTML, CSS y JS sin recursos de terceros): buscador, 37 apps, comprobador de rastreadores, descargas, PWA y verificación. |
+| [`SitioWeb/`](SitioWeb/) | Web oficial estática (HTML, CSS y JS sin recursos de terceros): buscador, 37 apps, comprobador de rastreadores, contador de descargas, notificador de nuevas versiones, lista de versiones, descargas, PWA y verificación. |
 | [`Promocion/`](Promocion/) | Herramientas que generan los vídeos y la marca del canal de YouTube, fichas y textos de publicación (los vídeos no se versionan; se generan con los scripts). |
 | [`.github/workflows/`](.github/workflows/) | Integración continua: verificación estática, pruebas de PC y compilación del proyecto de iPhone en Xcode. |
 

@@ -115,6 +115,14 @@
               "@type": "Answer",
               "text": "Puedes escribirme al privado a am4437612@gmail.com. Solo yo leo los correos. En las apps de PC e iPhone tienes el apartado Comentarios y sugerencias, donde puedes escribir tu mensaje, guardarlo y enviarlo por correo con un clic."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "¿De dónde sale el contador de descargas y cómo funcionan los avisos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El contador lee las descargas de los ZIP publicados en GitHub Releases (PC e iPhone). Es un número de descargas, no de personas únicas. Para el contador y el notificador, la web consulta la API pública de GitHub (api.github.com); no usa cookies ni envía tus datos a ningún otro sitio. Si activas los avisos del navegador, la notificación se muestra en tu equipo cuando hay una versión nueva."
+            }
           }
         ]
       }
@@ -162,7 +170,18 @@
     <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-incognito" viewBox="0 0 24 24"><path d="M3 15h18M5 15l1.8-6.4A2.2 2.2 0 0 1 9 7h6a2.2 2.2 0 0 1 2.2 1.6L19 15"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.7A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 9.3 5.1C19 15.6 12 20 12 20z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
   </svg>
+
+  <div class="aviso-version" id="aviso-version" role="region" aria-label="Aviso de nueva versión" hidden>
+    <div class="contenedor aviso-version-inner">
+      <svg class="icono" aria-hidden="true"><use href="#i-bell"/></svg>
+      <p><strong>Nueva versión disponible:</strong> <span id="aviso-version-texto">Navegador Móvil</span>. <a id="aviso-version-enlace" href="https://github.com/am4437612-ctrl/navegador-movil/releases" target="_blank" rel="noopener">Ver novedades</a></p>
+      <button type="button" class="icono-btn" id="cerrar-aviso-version" aria-label="Cerrar aviso de nueva versión" title="Cerrar aviso">
+        <svg class="icono" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
 
   <header class="cabecera" id="cabecera">
     <div class="contenedor cabecera-inner">
@@ -416,6 +435,21 @@
           <p>Descarga Navegador Móvil para Windows o el proyecto Xcode para iPhone. Sin registro, sin cuentas y sin telemetría.</p>
         </header>
 
+        <div class="contador-descargas" id="contador-descargas" aria-live="polite">
+          <div class="contador-principal">
+            <span class="contador-icono"><svg class="icono" aria-hidden="true"><use href="#i-download"/></svg></span>
+            <div class="contador-textos">
+              <p class="contador-linea"><span class="contador-numero" id="descargas-total">—</span> <span class="contador-unidad">descargas</span></p>
+              <p class="contador-texto" id="descargas-resumen">Contador de descargas de GitHub Releases (PC + iPhone). Se actualiza solo.</p>
+            </div>
+          </div>
+          <dl class="contador-desglose">
+            <div><dt>PC</dt><dd id="descargas-pc">—</dd></div>
+            <div><dt>iPhone</dt><dd id="descargas-iphone">—</dd></div>
+            <div><dt>Última versión</dt><dd id="version-ultima">1.2.0</dd></div>
+          </dl>
+        </div>
+
         <div class="rejilla-descargas">
           <article class="tarjeta-descarga">
             <div class="descarga-cabecera">
@@ -466,6 +500,74 @@
       </div>
     </section>
 
+    <!-- ============================== NOVEDADES ============================== -->
+    <section class="seccion" id="novedades">
+      <div class="contenedor">
+        <header class="seccion-cabecera">
+          <span class="antetitulo">Historial de cambios</span>
+          <h2>Lista de versiones</h2>
+          <p>Lo que ha cambiado en cada versión de Navegador Móvil y un notificador para enterarte de la siguiente sin dar tu correo.</p>
+        </header>
+
+        <div class="novedades-grid">
+          <div class="novedades-lista" id="lista-versiones">
+            <article class="version-item version-actual">
+              <div class="version-cabecera">
+                <h3>Navegador Móvil 1.2.0</h3>
+                <span class="version-fecha">25 de diciembre de 2026</span>
+                <span class="version-etiqueta">Actual · PC e iPhone</span>
+              </div>
+              <ul>
+                <li><strong>Comentarios y sugerencias</strong> en PC e iPhone: escribe tu mensaje, guárdalo en tu dispositivo o envíalo por correo a <a href="mailto:am4437612@gmail.com?subject=Navegador%20M%C3%B3vil">am4437612@gmail.com</a>.</li>
+                <li><strong>Portada renovada</strong> en la app de PC, con chips de privacidad en tiempo real, accesos rápidos y el enlace «¿Sugerencias? Escríbeme al privado».</li>
+                <li><strong>Web oficial</strong> con contador de descargas, notificador de nueva versión, lista de versiones y enlaces a GitHub y YouTube.</li>
+                <li><strong>Código abierto en GitHub</strong>, Release con las descargas de PC e iPhone y compilación automática del proyecto iPhone con Xcode en GitHub Actions.</li>
+                <li><strong>Vídeo explicativo</strong> (enfoque, cómo funciona y cómo probarlo) y nuevos Shorts en <a href="https://www.youtube.com/@NavegadorMovil" target="_blank" rel="noopener">YouTube @NavegadorMovil</a>.</li>
+              </ul>
+            </article>
+
+            <article class="version-item">
+              <div class="version-cabecera">
+                <h3>Navegador Móvil 1.1.0</h3>
+                <span class="version-fecha">2026</span>
+              </div>
+              <ul>
+                <li><strong>Seguridad funcional</strong>: bloqueo de 44 dominios de anuncios, analítica y rastreo, HTTPS obligatorio, cabeceras Do Not Track y Global Privacy Control, lista de bloqueo propia y permisos recordados por sitio.</li>
+                <li><strong>Catálogo de 37 apps</strong> en 9 categorías, buscador y apps personalizadas.</li>
+                <li><strong>Proyecto para iPhone</strong> en Swift/UIKit/WKWebView con la misma lista de rastreadores, apps y buscadores; la web oficial se publica como PWA.</li>
+              </ul>
+            </article>
+
+            <article class="version-item">
+              <div class="version-cabecera">
+                <h3>Navegador Móvil 1.0.0</h3>
+                <span class="version-fecha">2026</span>
+              </div>
+              <ul>
+                <li><strong>Primera versión para PC</strong>: navegación real con Chromium (Qt WebEngine), pestañas, modo privado, historial, marcadores, descargas y ajustes, con interfaz en español.</li>
+              </ul>
+            </article>
+
+            <p class="novedades-mas">Notas completas de cada versión en <a href="https://github.com/am4437612-ctrl/navegador-movil/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+          </div>
+
+          <aside class="notificador" id="notificador" aria-labelledby="notificador-titulo">
+            <span class="icono-cuadro"><svg class="icono" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <h3 id="notificador-titulo">Notificador de nuevas versiones</h3>
+            <p>Cuando publiquemos una versión nueva, esta página mostrará un aviso arriba. Si lo activas, también te llegará una notificación del navegador.</p>
+            <p class="notificador-estado" id="notificador-estado" role="status" aria-live="polite">Comprobando novedades…</p>
+            <div class="notificador-acciones">
+              <button type="button" class="btn btn-primario" id="boton-avisos">Activar avisos del navegador</button>
+              <button type="button" class="btn btn-secundario" id="boton-comprobar">Comprobar ahora</button>
+            </div>
+            <p class="notificador-nota" id="notificador-nota">Sin registros, sin correos y sin cuentas: el aviso se muestra en esta web y, si lo permites, como notificación local del navegador.</p>
+          </aside>
+        </div>
+
+        <p class="descargas-nota">¿Prefieres verlo en vídeo? En el canal <a href="https://www.youtube.com/playlist?list=PLayUK0hueDnk" target="_blank" rel="noopener">YouTube @NavegadorMovil</a> tienes la lista de reproducción «Guías y novedades de Navegador Móvil».</p>
+      </div>
+    </section>
+
     <!-- ================================ AYUDA ================================ -->
     <section class="seccion" id="ayuda">
       <div class="contenedor ayuda-grid">
@@ -507,6 +609,10 @@
             <summary>¿Cómo puedo escribirte al privado?</summary>
             <p>Puedes escribirme al privado a <a href="mailto:am4437612@gmail.com?subject=Navegador%20M%C3%B3vil">am4437612@gmail.com</a>; solo yo leo los correos. En las apps de PC e iPhone tienes el apartado <strong>Comentarios y sugerencias</strong>, donde puedes escribir tu mensaje, guardarlo y enviarlo por correo con un clic. En el iPhone también está en el menú ⋮ y en Ajustes → Acerca de.</p>
           </details>
+          <details>
+            <summary>¿De dónde sale el contador de descargas y cómo funcionan los avisos?</summary>
+            <p>El contador lee las descargas de los ZIP publicados en GitHub Releases (PC e iPhone). Es un número de descargas, no de personas únicas. Para el contador y el notificador, la web consulta la API pública de GitHub (<code>api.github.com</code>); no usa cookies ni envía tus datos a ningún otro sitio. Si activas los avisos del navegador, la notificación se muestra en tu equipo cuando hay una versión nueva.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -528,6 +634,7 @@
         <a href="#apps">Apps</a>
         <a href="#seguridad">Seguridad</a>
         <a href="#descargar">Descargar</a>
+        <a href="#novedades">Novedades</a>
         <a href="https://github.com/am4437612-ctrl/navegador-movil" target="_blank" rel="noopener">Código en GitHub</a>
       </div>
       <div class="pie-columna">

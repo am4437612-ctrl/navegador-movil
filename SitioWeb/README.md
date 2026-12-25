@@ -17,6 +17,9 @@ No es una maqueta: todo lo siguiente funciona en el navegador del visitante.
 - **Buscador real** con 6 motores (Google, DuckDuckGo, Bing, Brave, Startpage y Ecosia). Entiende direcciones (`ejemplo.com`, `https://…`, `localhost:8000`) y frases; abre el resultado en una pestaña nueva. Recuerda el motor elegido en `localStorage`.
 - **Lanzador de 37 apps en 9 categorías**, generado desde el mismo catálogo que la app de PC. Tiene búsqueda sin acentos, filtros por categoría, enlaces reales a cada servicio y un botón de estrella para fijar o quitar apps de **Mis apps** (se guarda en `localStorage`).
 - **Comprobador de dominios**: indica si un dominio o subdominio está entre los 44 rastreadores de la lista integrada del navegador o en la lista personalizada del visitante. Permite añadir dominios propios, quitarlos y vaciar la lista; todo ocurre en el navegador, sin enviar datos a ningún servidor.
+- **Contador de descargas real**: consulta la API pública de GitHub Releases y suma las descargas de los ZIP de PC e iPhone de todas las versiones publicadas. Muestra el total, el desglose PC/iPhone y la última versión; guarda la respuesta 10 minutos en `localStorage` (`nm-descargas`) para no repetir la consulta y, si GitHub falla, usa el último dato guardado.
+- **Notificador de nuevas versiones**: compara la última versión de GitHub con la versión de la web. Si hay una nueva, muestra un aviso arriba con enlace a las notas de la versión y, si el visitante lo activa y concede permiso, lanza una notificación local del navegador (`nm-avisos`, `nm-aviso-version`). Incluye el botón «Comprobar ahora».
+- **Lista de versiones** (`#novedades`): historial de cambios 1.2.0, 1.1.0 y 1.0.0 con enlace a GitHub Releases, y acceso a la lista de reproducción **Guías y novedades de Navegador Móvil**: <https://www.youtube.com/playlist?list=PLayUK0hueDnk>.
 - **Canal de YouTube:** <https://www.youtube.com/@NavegadorMovil>, enlazado en el pie de página, en la descripción del canal y en `sameAs` del JSON-LD de la web.
 - **Contacto privado en PC, iPhone y web:** correo `am4437612@gmail.com` en la pregunta frecuente «¿Cómo puedo escribirte al privado?», en el pie de página («Escríbeme al privado») y en la página de Privacidad. En la app de PC está en el panel Comentarios y en Ajustes → Acerca de; en la app de iPhone (1.2.0), en el panel Comentarios del menú ⋮, en Ajustes → Acerca de y en el enlace de la página de inicio.
 - **Tema claro y oscuro** con preferencia del sistema y selector manual; la elección se recuerda.
@@ -141,12 +144,15 @@ Además se probó con un navegador real (Qt WebEngine) en local:
 - buscador: «hola mundo» → DuckDuckGo; `ejemplo.com` → `https://ejemplo.com/`; `http://localhost:8000/prueba` se respeta tal cual;
 - comprobador: `sub.doubleclick.net` → bloqueado por la lista integrada; `example.com` → libre; añadir a la lista personalizada → bloqueado; dominio inválido → aviso; vaciar lista → 0 elementos;
 - cambio de tema claro/oscuro persistente, páginas de privacidad y 404, y sin desbordamiento horizontal en móvil (390 px);
-- service worker registrado en `http://127.0.0.1`, recursos en caché y recarga completa de la página con el servidor detenido (37 apps visibles sin conexión).
+- service worker registrado en `http://127.0.0.1`, recursos en caché y recarga completa de la página con el servidor detenido (37 apps visibles sin conexión);
+- contador de descargas con la API real de GitHub (total, PC, iPhone y última versión), estado «Estás al día» y caché en `localStorage`;
+- notificador probado simulando la versión 1.2.1: aviso superior con enlace a novedades, estado «Nueva versión disponible», recuento actualizado, cierre con el botón y recordatorio en `localStorage`; también se comprobó el mensaje de error cuando GitHub no responde.
 
 ## Notas de privacidad del sitio
 
-- No hay cookies, analítica, píxeles ni peticiones a dominios de terceros al cargar la página.
-- Lo único que se guarda son preferencias en `localStorage`: `nm-tema`, `nm-motor`, `nm-fijadas` y `nm-bloqueos`.
+- No hay cookies, analítica ni píxeles publicitarios, y no se cargan scripts, fuentes, estilos ni imágenes de terceros.
+- Lo único que se guarda son preferencias en `localStorage`: `nm-tema`, `nm-motor`, `nm-fijadas`, `nm-bloqueos`, `nm-descargas` (última respuesta de GitHub Releases), `nm-avisos` y `nm-aviso-version` (preferencias del notificador).
+- Para el contador de descargas y el aviso de nueva versión, el navegador consulta la API pública de GitHub (`api.github.com/repos/am4437612-ctrl/navegador-movil/releases`). Es una petición directa del navegador a GitHub, que recibe la IP y los datos técnicos habituales de la conexión; no se envía ningún otro dato. La página de privacidad lo explica en detalle.
 - El buscador abre la web elegida en una pestaña nueva; el comprobador de dominios se ejecuta íntegramente en el navegador.
 - La página de privacidad lo explica en detalle para cualquier visitante.
 

@@ -1,5 +1,5 @@
 /* Service worker de Navegador Móvil: caché básica del sitio estático. */
-const CACHE = 'navegador-movil-v1.2.0-6';
+const CACHE = 'navegador-movil-v1.2.0-7';
 const SHELL = [
   './',
   './index.html',

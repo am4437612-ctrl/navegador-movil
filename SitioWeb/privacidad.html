@@ -50,7 +50,7 @@
       <p class="entradilla">Navegador Móvil está pensado para guardar el mínimo de datos posible. Esta web y el navegador funcionan sin cuentas, sin anuncios y sin telemetría.</p>
 
       <div class="caja-destacada">
-        <strong>En resumen:</strong> esta web no usa cookies, ni analítica, ni fuentes, scripts o imágenes de terceros. Solo guarda algunas preferencias en el almacenamiento local de tu propio navegador.
+        <strong>En resumen:</strong> esta web no usa cookies, ni analítica, ni fuentes, scripts o imágenes de terceros. Solo guarda algunas preferencias en el almacenamiento local de tu propio navegador y consulta la API pública de GitHub para el contador de descargas y el aviso de nueva versión.
       </div>
 
       <h2>Qué guarda esta página web</h2>
@@ -61,6 +61,7 @@
         <li><strong>Mis apps:</strong> las URLs de las apps que marcas con la estrella.</li>
         <li><strong>Lista personalizada:</strong> los dominios que añades en el comprobador de rastreo.</li>
         <li><strong>Caché sin conexión:</strong> una copia de los archivos estáticos del sitio (HTML, CSS, JS e iconos) para que la página funcione sin conexión.</li>
+        <li><strong>Contador y avisos:</strong> la última respuesta de la API de GitHub Releases (para el contador de descargas y el aviso de nueva versión) y tus preferencias de avisos (<code>nm-descargas</code>, <code>nm-avisos</code>, <code>nm-aviso-version</code>).</li>
       </ul>
       <p>Puedes borrar todo ello en cualquier momento desde los ajustes de tu navegador: «Borrar datos de navegación» o «Datos de sitios». Al hacerlo se pierden también tus apps fijadas y tu lista personalizada de este sitio.</p>
 
@@ -70,6 +71,10 @@
         <li>No carga Google Fonts, CDN, píxeles publicitarios ni scripts externos.</li>
         <li>No envía tus búsquedas ni los dominios que compruebas a ningún servidor: el buscador abre la web elegida en una pestaña nueva y el comprobador funciona íntegramente en tu navegador.</li>
       </ul>
+
+      <h2>Contador de descargas y avisos de versión</h2>
+      <p>Para mostrar el contador de descargas y avisar cuando hay una versión nueva, esta web consulta la API pública de GitHub (<code>api.github.com/repos/am4437612-ctrl/navegador-movil/releases</code>). Esa petición la hace tu navegador directamente a GitHub, igual que si abrieras su web, y GitHub recibe tu dirección IP y los datos técnicos habituales de la conexión. Navegador Móvil no envía a GitHub ningún dato tuyo adicional ni guarda esa respuesta en ningún servidor propio. La respuesta se guarda temporalmente en tu <code>localStorage</code> para no repetir la consulta en unos minutos.</p>
+      <p>Si activas los avisos del navegador, la notificación se genera en tu propio dispositivo cuando la web detecta una versión nueva en GitHub. No hay registro, lista de correos ni envío de notificaciones desde servidores de Navegador Móvil.</p>
 
       <h2>Descargas y enlaces externos</h2>
       <p>Los paquetes de descarga se sirven como archivos estáticos desde el mismo sitio. Al pulsar un enlace de una app o un resultado de búsqueda se abre una web de terceros, que tiene sus propias políticas de privacidad. Navegador Móvil no controla esas webs.</p>

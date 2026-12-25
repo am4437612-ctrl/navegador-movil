@@ -1,6 +1,6 @@
 Navegador Móvil: tu navegador, simple y rápido.
 
-Navegador gratuito con mentalidad móvil para PC e iPhone. Hecho en español y con la privacidad activada desde el primer clic.
+Navegador gratuito con mentalidad móvil para PC e iPhone. En español y con la privacidad activada desde el primer clic.
 
 QUÉ INCLUYE
 • Buscador con 6 motores y detección de direcciones.
@@ -8,18 +8,20 @@ QUÉ INCLUYE
 • HTTPS obligatorio, Do Not Track y Global Privacy Control.
 • Modo privado: sin historial y con borrado de cookies al cerrar.
 • Catálogo de 37 apps en 9 categorías y apps personalizadas.
+• Comentarios y sugerencias: escríbeme al privado a am4437612@gmail.com.
 • Sin registro, sin cuentas y sin telemetría.
 
 VERSIONES
 • PC 1.2.0 para Windows 10/11 de 64 bits.
-• iPhone 1.2.0: proyecto Xcode en Swift/UIKit (con Comentarios y sugerencias).
+• iPhone 1.2.0: proyecto Xcode en Swift/UIKit.
 
-WEB OFICIAL Y DESCARGAS
+WEB Y DESCARGAS
 https://navegador-movil.beacon.host
 
-CÓDIGO Y RELEASES EN GITHUB
+GITHUB
 https://github.com/am4437612-ctrl/navegador-movil
 
-En este canal publicamos novedades, demostraciones y vídeos prácticos sobre Navegador Móvil.
+GUÍAS Y NOVEDADES EN YOUTUBE
+https://www.youtube.com/playlist?list=PLayUK0hueDnk
 
-#NavegadorMovil #Navegador #Privacidad #PC #iPhone
+Novedades, demostraciones y vídeos prácticos sobre Navegador Móvil.
