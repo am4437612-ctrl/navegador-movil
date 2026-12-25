@@ -1860,6 +1860,19 @@ h2 {
   border-color: var(--acento);
 }
 
+.version-item.version-nueva {
+  border-color: var(--verde);
+}
+
+.version-nueva .version-etiqueta {
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+
+.version-dinamica-enlace {
+  margin-top: 8px;
+}
+
 .version-cabecera {
   display: flex;
   align-items: center;

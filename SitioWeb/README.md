@@ -19,7 +19,7 @@ No es una maqueta: todo lo siguiente funciona en el navegador del visitante.
 - **Comprobador de dominios**: indica si un dominio o subdominio está entre los 44 rastreadores de la lista integrada del navegador o en la lista personalizada del visitante. Permite añadir dominios propios, quitarlos y vaciar la lista; todo ocurre en el navegador, sin enviar datos a ningún servidor.
 - **Contador de descargas real**: consulta la API pública de GitHub Releases y suma las descargas de los ZIP de PC e iPhone de todas las versiones publicadas. Muestra el total, el desglose PC/iPhone y la última versión; guarda la respuesta 10 minutos en `localStorage` (`nm-descargas`) para no repetir la consulta y, si GitHub falla, usa el último dato guardado.
 - **Notificador de nuevas versiones**: compara la última versión de GitHub con la versión de la web. Si hay una nueva, muestra un aviso arriba con enlace a las notas de la versión y, si el visitante lo activa y concede permiso, lanza una notificación local del navegador (`nm-avisos`, `nm-aviso-version`). Incluye el botón «Comprobar ahora».
-- **Lista de versiones** (`#novedades`): historial de cambios 1.2.0, 1.1.0 y 1.0.0 con enlace a GitHub Releases, y acceso a la lista de reproducción **Guías y novedades de Navegador Móvil**: <https://www.youtube.com/playlist?list=PLayUK0hueDnk>.
+- **Lista de versiones** (`#novedades`): historial de cambios 1.2.0, 1.1.0 y 1.0.0 con enlace a GitHub Releases, y acceso a la lista de reproducción **Guías y novedades de Navegador Móvil**: <https://www.youtube.com/playlist?list=PLayUK0hueDnk>. Si hay una versión más nueva publicada en GitHub, se añade automáticamente al principio de la lista con su fecha y sus notas en texto plano, sin HTML, para que no se quede desactualizada.
 - **Canal de YouTube:** <https://www.youtube.com/@NavegadorMovil>, enlazado en el pie de página, en la descripción del canal y en `sameAs` del JSON-LD de la web.
 - **Contacto privado en PC, iPhone y web:** correo `am4437612@gmail.com` en la pregunta frecuente «¿Cómo puedo escribirte al privado?», en el pie de página («Escríbeme al privado») y en la página de Privacidad. En la app de PC está en el panel Comentarios y en Ajustes → Acerca de; en la app de iPhone (1.2.0), en el panel Comentarios del menú ⋮, en Ajustes → Acerca de y en el enlace de la página de inicio.
 - **Tema claro y oscuro** con preferencia del sistema y selector manual; la elección se recuerda.
@@ -107,13 +107,14 @@ SitioWeb/
 ├── sitemap.xml                 Mapa del sitio para buscadores
 ├── css/estilos.css             Estilos claros/oscuros y adaptables
 ├── js/datos.js                 Generado: 37 apps, 6 buscadores, 44 rastreadores
-├── js/app.js                   Buscador, apps, comprobador, tema y PWA
+├── js/app.js                   Buscador, apps, comprobador, tema, PWA, contador y notificador
 ├── assets/                     Logo SVG, iconos PNG y og.png
 ├── descargas/                  ZIP fuente de iPhone y SHA256SUMS.txt (el ZIP de PC está en GitHub Releases)
 ├── docs/                       Capturas para esta documentación
 ├── herramientas/
 │   ├── generar_datos.py        Regenera js/datos.js desde la app de PC
-│   └── generar_iconos.py       Regenera iconos y og.png con PySide6
+│   ├── generar_iconos.py       Regenera iconos y og.png con PySide6
+│   └── comprobar_version.py    Compara la versión de la web con la última release de GitHub
 ├── verificar_sitio.py          Verificación estática del sitio
 └── README.md
 ```
@@ -128,6 +129,15 @@ NavegadorMovil\.venv\Scripts\python.exe SitioWeb\herramientas\generar_iconos.py
 ```
 
 Si cambia la versión de PC o de iPhone, actualiza también los nombres de los ZIP en `index.html`, `descargas/`, el README y vuelve a ejecutar la verificación.
+
+## Revisión periódica
+
+La web se actualiza sola en dos sentidos:
+
+- **En vivo:** el contador de descargas, el notificador de nueva versión y la entrada de la última versión en la lista de versiones leen directamente la API de GitHub Releases cada vez que se abre la página. En cuanto se publique una release nueva en GitHub, los visitantes verán el aviso y las notas sin tocar la web.
+- **Cada lunes a las 09:00 UTC:** el workflow `Revisión periódica` (`.github/workflows/programado.yml` en el repositorio) ejecuta las verificaciones estáticas de web e iPhone y `herramientas/comprobar_version.py`. Si hay una release más nueva que la versión de la web, el workflow termina en rojo con el aviso «Hay una versión nueva en GitHub» en el resumen, para que el responsable actualice los textos fijos, las capturas y los datos y vuelva a publicar.
+
+También se ejecuta a mano con `python SitioWeb/herramientas/comprobar_version.py` (devuelve 0 si la web está al día, 1 si hay versión nueva y 2 si falla la consulta) o desde GitHub → Actions → «Revisión periódica» → Run workflow.
 
 ## Verificación
 

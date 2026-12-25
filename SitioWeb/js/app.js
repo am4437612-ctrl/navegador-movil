@@ -706,6 +706,7 @@
         draft: !!r.draft,
         prerelease: !!r.prerelease,
         published_at: r.published_at || '',
+        body: String(r.body || '').slice(0, 2000),
         assets: (r.assets || []).map(function (a) {
           return { name: a.name, download_count: Number(a.download_count) || 0 };
         })
@@ -824,6 +825,96 @@
     botonAvisos.textContent = activo ? 'Avisos activados ✓ (pulsa para desactivar)' : 'Activar avisos del navegador';
   }
 
+  function fechaLegible(iso) {
+    if (!iso) {
+      return '';
+    }
+    try {
+      return new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function pintarVersionDinamica(ultima) {
+    var lista = document.getElementById('lista-versiones');
+    if (!lista) {
+      return;
+    }
+    var existente = document.getElementById('version-dinamica');
+    if (!ultima || !esVersionNueva(ultima.tag_name)) {
+      if (existente) {
+        existente.parentNode.removeChild(existente);
+      }
+      return;
+    }
+    var version = limpiarVersion(ultima.tag_name);
+    var tag = String(ultima.tag_name || '');
+    var cuerpo = String(ultima.body || '');
+    var art = existente;
+    if (!art) {
+      art = document.createElement('article');
+      art.id = 'version-dinamica';
+      art.className = 'version-item version-nueva';
+      lista.insertBefore(art, lista.firstChild);
+    }
+    if (art.dataset.tag === tag && art.dataset.body === cuerpo) {
+      return;
+    }
+    art.dataset.tag = tag;
+    art.dataset.body = cuerpo;
+    while (art.firstChild) {
+      art.removeChild(art.firstChild);
+    }
+
+    var cabecera = document.createElement('div');
+    cabecera.className = 'version-cabecera';
+    var titulo = document.createElement('h3');
+    titulo.textContent = 'Navegador Móvil ' + version;
+    cabecera.appendChild(titulo);
+    var fecha = fechaLegible(ultima.published_at);
+    if (fecha) {
+      var spanFecha = document.createElement('span');
+      spanFecha.className = 'version-fecha';
+      spanFecha.textContent = fecha;
+      cabecera.appendChild(spanFecha);
+    }
+    var etiqueta = document.createElement('span');
+    etiqueta.className = 'version-etiqueta';
+    etiqueta.textContent = 'Nueva · publicada en GitHub';
+    cabecera.appendChild(etiqueta);
+    art.appendChild(cabecera);
+
+    var lineas = cuerpo.split(/\r?\n/).map(function (linea) {
+      return linea.replace(/^[\s#>*\-–—•]+/, '').replace(/[*_`]/g, '').trim();
+    }).filter(function (linea) {
+      return linea.length > 0;
+    });
+    if (lineas.length) {
+      var ul = document.createElement('ul');
+      lineas.slice(0, 8).forEach(function (linea) {
+        var li = document.createElement('li');
+        li.textContent = linea;
+        ul.appendChild(li);
+      });
+      art.appendChild(ul);
+    } else {
+      var aviso = document.createElement('p');
+      aviso.className = 'novedades-mas';
+      aviso.textContent = 'Hay una versión nueva publicada en GitHub.';
+      art.appendChild(aviso);
+    }
+    var pie = document.createElement('p');
+    pie.className = 'novedades-mas version-dinamica-enlace';
+    var enlace = document.createElement('a');
+    enlace.href = ultima.html_url || ('https://github.com/' + REPO_GH + '/releases');
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    enlace.textContent = 'Ver notas completas y descargas de la versión ' + version + ' en GitHub';
+    pie.appendChild(enlace);
+    art.appendChild(pie);
+  }
+
   function mostrarAvisoVersion(ultima) {
     if (!avisoVersion || !ultima) {
       return;
@@ -872,6 +963,7 @@
       resumen = resumirReleases(releases);
       pintarContador(resumen);
       pintarEstadoNotificador(resumen, false);
+      pintarVersionDinamica(resumen.ultima);
       if (resumen.ultima) {
         ultimaVersion = String(resumen.ultima.tag_name);
         mostrarAvisoVersion(resumen.ultima);
@@ -883,6 +975,7 @@
         ultimaVersion = String(resumen.ultima.tag_name);
         pintarContador(resumen);
         pintarEstadoNotificador(resumen, true);
+        pintarVersionDinamica(resumen.ultima);
       } else {
         pintarEstadoNotificador(null, true);
       }

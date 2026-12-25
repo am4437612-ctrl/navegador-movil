@@ -34,7 +34,7 @@ Navegador Móvil es un navegador real, no una maqueta: carga páginas con Chromi
 | [`NavegadoriPhone/`](NavegadoriPhone/) | Proyecto Xcode 1.2.0 en Swift/UIKit/WKWebView, assets y verificador estático. |
 | [`SitioWeb/`](SitioWeb/) | Web oficial estática (HTML, CSS y JS sin recursos de terceros): buscador, 37 apps, comprobador de rastreadores, contador de descargas, notificador de nuevas versiones, lista de versiones, descargas, PWA y verificación. |
 | [`Promocion/`](Promocion/) | Herramientas que generan los vídeos y la marca del canal de YouTube, fichas y textos de publicación (los vídeos no se versionan; se generan con los scripts). |
-| [`.github/workflows/`](.github/workflows/) | Integración continua: verificación estática, pruebas de PC y compilación del proyecto de iPhone en Xcode. |
+| [`.github/workflows/`](.github/workflows/) | Integración continua: verificación estática, pruebas de PC, compilación del proyecto de iPhone en Xcode y revisión periódica semanal (lunes 09:00 UTC) con aviso si hay una versión nueva en GitHub. |
 
 ## Descargas
 
@@ -100,6 +100,7 @@ La integración continua de GitHub Actions ejecuta estas comprobaciones en cada 
 
 - `.github/workflows/verificar.yml`: verificación estática de web e iPhone y pruebas unitarias de PC.
 - `.github/workflows/ios-build.yml`: compila el proyecto de iPhone para el simulador con `xcodebuild` en un runner macOS (sin firma), para detectar errores de compilación sin necesitar un Mac propio. **Compilación superada el 25/12/2026** (Xcode de GitHub Actions, SDK `iphonesimulator`).
+- `.github/workflows/programado.yml`: todos los lunes a las 09:00 UTC ejecuta las verificaciones y `SitioWeb/herramientas/comprobar_version.py`. Si hay una release más nueva que la web, el workflow falla con un aviso claro (GitHub manda la notificación al propietario) para actualizar la web y volver a publicar. También se puede lanzar a mano con *Run workflow*.
 
 ## Seguridad y privacidad
 

@@ -1,0 +1,30 @@
+name: Revisión periódica
+
+on:
+  schedule:
+    # Todos los lunes a las 09:00 UTC
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revision:
+    name: Verificar proyecto y comprobar novedades
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar analizadores opcionales
+        run: python -m pip install --upgrade pip tree_sitter tree_sitter_swift openstep-parser
+      - name: Verificar el sitio web
+        run: python SitioWeb/verificar_sitio.py
+      - name: Verificar el proyecto de iPhone
+        run: python NavegadoriPhone/verificar_proyecto.py
+      - name: Comprobar si hay una versión nueva publicada
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python SitioWeb/herramientas/comprobar_version.py
