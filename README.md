@@ -13,7 +13,7 @@
 - ✉️ **Contacto privado:** am4437612@gmail.com
 - 💬 **Comentarios y sugerencias:** dentro de la app (PC e iPhone), en el menú ⋮ o en la portada.
 
-> **Estado:** PC **1.2.0** · iPhone **1.2.0** · Web publicada. La app de PC está probada en Windows; el proyecto de iPhone pasa la verificación estática y está listo para abrir y compilar en Xcode desde un Mac (la app se compila, firma e instala allí).
+> **Estado:** PC **1.2.0** · iPhone **1.2.0** · Web publicada. La app de PC está probada en Windows; el proyecto de iPhone pasa la verificación estática y **compila para el simulador en GitHub Actions con Xcode** (`ios-build.yml`, sin firma). Falta firmarlo con una cuenta de Apple y probarlo en un iPhone real desde un Mac.
 
 ## Qué es
 
@@ -98,7 +98,7 @@ cd NavegadorMovil
 La integración continua de GitHub Actions ejecuta estas comprobaciones en cada push:
 
 - `.github/workflows/verificar.yml`: verificación estática de web e iPhone y pruebas unitarias de PC.
-- `.github/workflows/ios-build.yml`: compila el proyecto de iPhone para el simulador con `xcodebuild` en un runner macOS (sin firma), para detectar errores de compilación sin necesitar un Mac propio.
+- `.github/workflows/ios-build.yml`: compila el proyecto de iPhone para el simulador con `xcodebuild` en un runner macOS (sin firma), para detectar errores de compilación sin necesitar un Mac propio. **Compilación superada el 25/12/2026** (Xcode de GitHub Actions, SDK `iphonesimulator`).
 
 ## Seguridad y privacidad
 

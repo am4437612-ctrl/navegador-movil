@@ -2,7 +2,7 @@
 
 Versión nativa para iPhone del navegador **Navegador Móvil**, escrita en **Swift** con **UIKit** y **WKWebView**. Es un proyecto de **Xcode** listo para abrir, firmar con tu cuenta de Apple y ejecutar en un iPhone o en el simulador. La **1.2.0** añade el apartado **Comentarios y sugerencias** con el contacto privado por correo y alinea la versión con la app de PC.
 
-> **Aviso importante:** esta carpeta se preparó en un PC con Windows, donde no existe Xcode ni el compilador de Swift para iOS. Por tanto, **no se ha podido compilar, firmar ni probar en un iPhone o simulador**, y **no se incluye ningún archivo `.ipa`**. Los archivos pasan una verificación estática (sintaxis Swift, paridad de datos con la versión de PC, proyecto y recursos); la primera compilación real debe hacerse en un Mac con Xcode siguiendo las instrucciones de abajo.
+> **Aviso importante:** esta carpeta se preparó en un PC con Windows, donde no existe Xcode ni el compilador de Swift para iOS. Por tanto, **no se ha podido compilar, firmar ni probar en un iPhone o simulador** desde ese equipo, y **no se incluye ningún archivo `.ipa`**. La compilación para el simulador sí se ha verificado en la nube con GitHub Actions (`xcodebuild`, sin firma) el 25/12/2026; la compilación y firma para un iPhone real deben hacerse en un Mac con Xcode siguiendo las instrucciones de abajo.
 
 ![Icono de Navegador Móvil para iPhone](docs/icono_ios.png)
 
@@ -145,8 +145,8 @@ Resultado esperado en un entorno con todas las dependencias opcionales: **sin fa
 
 ## Qué falta por comprobar en un Mac
 
-- Compilación real con Xcode 15 y Swift 5, y corrección de posibles avisos o errores de API que el análisis sintáctico no detecta.
-- Ejecución en iPhone y simulador: navegación, pestañas privadas, descargas, permisos, compilación real de las reglas WebKit y persistencia.
-- Firma, instalación en dispositivo y, si procede, exportación del `.ipa`.
+- **La compilación para el simulador ya está verificada** en GitHub Actions (`xcodebuild -sdk iphonesimulator`, sin firma) el 25/12/2026; también pasan las 90 comprobaciones estáticas con analizadores. En un Mac conviene repetirla con tu versión de Xcode para ver posibles avisos.
+- Ejecución en iPhone y simulador: navegación, pestañas privadas, descargas, permisos, compilación real de las reglas WebKit, persistencia y el panel Comentarios.
+- Firma con tu cuenta de Apple, instalación en dispositivo y, si procede, exportación del `.ipa`.
 
-Estas comprobaciones **no se han podido realizar en este entorno Windows**; cualquier informe de error de Xcode debería resolverse en el Mac antes de distribuir la app.
+Estas comprobaciones **no se han podido realizar en este entorno Windows**; cualquier informe de error de Xcode para dispositivo debería resolverse en el Mac antes de distribuir la app.
