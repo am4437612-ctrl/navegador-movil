@@ -1,0 +1,31 @@
+# Metadatos del ejecutable de Windows (formato de PyInstaller).
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 2, 0, 0),
+    prodvers=(1, 2, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        '040904B0',
+        [
+          StringStruct('CompanyName', 'NavegadorMovil'),
+          StringStruct('FileDescription', 'Navegador M\u00f3vil: navegador web con aspecto m\u00f3vil para PC'),
+          StringStruct('FileVersion', '1.2.0.0'),
+          StringStruct('InternalName', 'NavegadorMovil'),
+          StringStruct('LegalCopyright', 'NavegadorMovil'),
+          StringStruct('OriginalFilename', 'NavegadorMovil.exe'),
+          StringStruct('ProductName', 'Navegador M\u00f3vil'),
+          StringStruct('ProductVersion', '1.2.0')
+        ]
+      )
+    ]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)

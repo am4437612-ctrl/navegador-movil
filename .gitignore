@@ -1,0 +1,31 @@
+# Entornos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Compilaciones y paquetes locales
+build/
+dist/
+*.spec
+NavegadorMovil/build/
+NavegadorMovil/dist/
+
+# Datos locales y tokens (no subir nunca)
+.beacon/
+.github_token
+*.sqlite
+*.db
+
+# Medios generados por Promocion (se regeneran con los scripts)
+Promocion/*.mp4
+Promocion/shorts/*.mp4
+Promocion/vista_*.png
+Promocion/shorts/vista_*.png
+
+# Xcode / macOS / Windows
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+Thumbs.db

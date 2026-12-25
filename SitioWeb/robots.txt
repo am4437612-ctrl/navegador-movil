@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://navegador-movil.beacon.host/sitemap.xml

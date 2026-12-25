@@ -1,0 +1,2 @@
+4ddb21a84ecc8344112362d814a337587d8e7b9b8f5ce1c85e38409526ce4a5e  NavegadorMovil-PC-1.2.0.zip
+4afd8c97849d9b409b6500616aa4d4f9f09ef43eb87b78c57e77b674f65a63fc  NavegadorMovil-iPhone-1.2.0-fuente.zip

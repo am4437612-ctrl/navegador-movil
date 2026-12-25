@@ -1,0 +1,42 @@
+name: Compilar iPhone (Xcode)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "NavegadoriPhone/**"
+      - ".github/workflows/ios-build.yml"
+  pull_request:
+    paths:
+      - "NavegadoriPhone/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: xcodebuild (simulador iOS, sin firma)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mostrar la versión de Xcode
+        run: xcodebuild -version
+      - name: Compilar para el simulador de iOS
+        working-directory: NavegadoriPhone
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project NavegadorMovil.xcodeproj \
+            -scheme NavegadorMovil \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build | tee xcodebuild.log
+      - name: Guardar el registro de compilación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: NavegadoriPhone/xcodebuild.log
+          if-no-files-found: ignore

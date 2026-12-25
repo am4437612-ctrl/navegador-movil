@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada — Navegador Móvil</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3566F0">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    (function () {
+      try {
+        var guardado = localStorage.getItem('nm-tema');
+        if (guardado !== 'claro' && guardado !== 'oscuro') {
+          guardado = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+        }
+        document.documentElement.dataset.theme = guardado;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'claro';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="error-404">
+    <div>
+      <p class="codigo">404</p>
+      <h1>Esta página se perdió por Internet</h1>
+      <p>El enlace no existe o ha cambiado de sitio. Vuelve al inicio para buscar, abrir tus apps o descargar Navegador Móvil.</p>
+      <a class="btn btn-primario" href="index.html">Volver al inicio</a>
+    </div>
+  </main>
+</body>
+</html>
